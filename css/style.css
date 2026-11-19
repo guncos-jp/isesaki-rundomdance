@@ -50,6 +50,83 @@ header h1 {
   font-size: 2rem;
 }
 
+/* --- ヒーローエリア --- */
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, #1e2b58 58%, #5b1b42 100%);
+  color: #fff;
+  padding: 0 40px;
+}
+.hero-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 44px;
+}
+.hero-content {
+  flex: 1;
+  min-width: 0;
+  padding: 28px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.hero-title {
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+.hero-title span {
+  color: var(--yellow);
+}
+.hero-lead {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 16px;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.hero-actions .btn-register {
+  margin-top: 0;
+}
+.hero-btn-sub {
+  display: inline-block;
+  padding: 13px 24px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+.hero-btn-sub:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #fff;
+}
+.hero-visual {
+  flex-shrink: 0;
+  position: relative;
+  width: 340px;
+}
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 75%;
+  display: block;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 10%);
+}
+
 /* --- レイアウト（2カラム） --- */
 .layout-container {
   max-width: 1060px;
@@ -132,6 +209,22 @@ section h2 {
 .map-container { width: 100%; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
 .map-container iframe { width: 100%; aspect-ratio: 16 / 9; min-height: 280px; display: block; }
 
+/* 写真レイアウト */
+.venue-photos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.venue-photos img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
 /* 参加料カード */
 .fee-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 14px; }
 .fee-card { background: #fff5f6; border: 1.5px solid #fecdd3; border-radius: 12px; padding: 22px 20px; text-align: center; }
@@ -169,6 +262,26 @@ section h2 {
 .notice-box { background: #fefce8; border-left: 5px solid var(--yellow); border-radius: 6px; padding: 16px 20px; }
 .notice-title { font-weight: bold; color: #854d0e; margin-bottom: 4px; }
 .notice-desc { font-size: 0.9rem; color: #713f12; }
+.text-accent {
+  color: var(--pink-hover);
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rules-lead {
+  font-weight: bold;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+.notice-list {
+  margin: 0 0 18px;
+  padding-left: 1.3em;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: var(--text);
+}
 .rules-link-wrap { margin-top: 18px; }
 .btn-sub {
   display: inline-block;
@@ -187,22 +300,14 @@ section h2 {
   color: #fff;
   border-color: var(--navy);
 }
-.rule-placeholder {
-  color: var(--muted);
-  font-style: italic;
-  background: var(--bg);
-  padding: 16px;
-  border-radius: 8px;
-  border: 1px dashed var(--border);
+.rules-intro {
+  margin-bottom: 14px;
 }
 .rules-list {
   padding-left: 1.4em;
   display: flex;
   flex-direction: column;
   gap: 10px;
-}
-.rules-list li {
-  line-height: 1.75;
 }
 .rules-sublist {
   margin-top: 8px;
@@ -248,7 +353,6 @@ footer {
   background: var(--navy);
   color: rgba(255, 255, 255, 0.7);
   font-size: 0.85rem;
-  margin-top: 0;
 }
 .footer-links { margin-bottom: 8px; }
 .footer-links a {
@@ -262,12 +366,35 @@ footer {
 
 /* --- レスポンシブ（スマホ・タブレット） --- */
 @media (max-width: 768px) {
-  body { padding-top: 85px; }
+  body { padding-top: 68px; }
   header { padding: 12px 14px; }
-  header h1 { font-size: 1.05rem; line-height: 1.3; }
+  header h1 { font-size: 1.05rem; }
   .title-highlight { font-size: 1.15rem; }
 
-  .layout-container { flex-direction: column; margin: 0 auto; padding: 16px; gap: 16px; }
+  .hero { position: relative; overflow: hidden; padding: 40px 16px; }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(19, 28, 56, 0.72) 0%, rgba(19, 28, 56, 0.56) 55%, rgba(91, 27, 66, 0.78) 100%);
+    z-index: 1;
+  }
+  .hero-inner { flex-direction: column; text-align: center; gap: 0; }
+  .hero-content { position: relative; z-index: 2; padding: 0; }
+  .hero-title { font-size: 1.55rem; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45); }
+  .hero-lead { text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5); }
+  .hero-actions { flex-direction: column; align-items: stretch; max-width: 260px; margin: 0 auto; }
+  .hero-actions .hero-btn-sub { width: 100%; text-align: center; background: rgba(19, 28, 56, 0.45); }
+  .hero-visual { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+  .hero-photo {
+    position: static;
+    object-position: center 45%;
+    border-radius: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .layout-container { flex-direction: column; padding: 16px; gap: 16px; }
   .sidebar { width: 100%; position: static; }
   .side-nav ul { flex-direction: row; flex-wrap: wrap; gap: 6px; }
   .side-nav li { flex: 1 1 calc(50% - 4px); min-width: 120px; }
