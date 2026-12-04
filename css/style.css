@@ -156,6 +156,8 @@ header h1 {
 .side-nav a.nav-cta:hover { background: var(--pink); color: #fff; }
 .side-nav a.nav-back { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
 .side-nav a.nav-back:hover { background: #2563eb; border-color: #2563eb; color: #fff; }
+.side-nav a.nav-discord { background: #eef2ff; border-color: #c7d2fe; color: #4338ca; }
+.side-nav a.nav-discord:hover { background: #5865f2; border-color: #5865f2; color: #fff; }
 .side-nav li.nav-org { margin-top: 8px; }
 
 /* --- メインコンテンツ --- */
@@ -363,6 +365,7 @@ footer {
   transition: opacity 0.2s ease;
 }
 .footer-links a:hover { opacity: 0.8; }
+.footer-sep { margin: 0 10px; opacity: 0.4; }
 
 /* --- レスポンシブ（スマホ・タブレット） --- */
 @media (max-width: 768px) {
@@ -399,6 +402,7 @@ footer {
   .side-nav ul { flex-direction: row; flex-wrap: wrap; gap: 6px; }
   .side-nav li { flex: 1 1 calc(50% - 4px); min-width: 120px; }
   .side-nav li.nav-org { flex: 1 1 100%; margin-top: 4px; }
+  .side-nav li.nav-org-sub { flex: 1 1 100%; }
   .side-nav a { text-align: center; padding: 10px 8px; font-size: 0.85rem; }
 
   section { padding: 20px 16px; }
